@@ -21,5 +21,5 @@ Residential electrician based in Scituate, MA. Business context, design rules, a
 Town pages only once there's real local work to show (Cohasset, Marshfield, Hingham, Norwell). No thin doorway pages.
 
 ## Links
-- Repo: TBD
-- Vercel: TBD
+- Repo: https://github.com/jo2792-netizen/South-Shore-Towing (push over SSH as jo2792-netizen)
+- Vercel: project `scituate-electrical`, team SSL (ssl-5a6e) → https://scituate-electrical.vercel.app. Deploy with `npx vercel --prod --scope ssl-5a6e`; Git auto-deploy not connected (that Vercel account cannot see jo2792-netizen repos).
