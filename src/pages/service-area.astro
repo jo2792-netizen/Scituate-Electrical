@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Estimate from '../components/Estimate.astro';
+import { site } from '../site';
+import { md } from '../md';
+
+// Notes per town: what matters about the houses there, electrically. Keep each one true and specific.
+const scituate = [
+  ['Humarock', 'Part of Scituate, but you drive in through Marshfield. Low beach houses with storm surge and flooding to plan around: panel height, meter sockets, and outdoor gear all matter. See [panel upgrades](/panel-upgrades/).'],
+  ['Minot and Sand Hills', 'Oceanfront and a block back. Salt spray is hard on anything electrical outside, so outdoor fixtures, disconnects, and [generators](/generators/) need fittings built for it.'],
+  ['Scituate Harbor and Front Street', 'Older houses close together, many with additions. Expect three generations of wiring in one house. See [old-house rewiring](/old-house-wiring/).'],
+  ['North Scituate, Greenbush, and Egypt', 'A mix of old capes and newer colonials. Lots of [EV chargers](/ev-chargers/) and [heat pump](/heat-pumps/) conversions on older services.'],
+];
+const towns = [
+  ['Cohasset', 'Historic village houses and big shingle-style homes on the rocky shore. Old wiring behind plaster, and long runs to outbuildings.'],
+  ['Hingham', 'Many antique and older colonial homes, plus larger newer houses. Panel and service upgrades for kitchens, heat pumps, and EVs.'],
+  ['Hull', 'A narrow peninsula with low streets that flood. Where the panel and meter sit matters as much as their size.'],
+  ['Marshfield', 'Beach neighborhoods like Green Harbor, Brant Rock, and Rexhame, with the same salt and flood concerns as Humarock.'],
+  ['Norwell', 'Inland, wooded, bigger lots. Detached garages and barns mean long feeder runs and trenching.'],
+  ['Hanover and Rockland', 'Older center-of-town houses alongside newer subdivisions. Plenty of [generator inlets](/generators/) and EV circuits.'],
+  ['Pembroke', 'Houses around the ponds, some converted from summer cottages, where the original wiring was never meant for year-round use.'],
+  ['Duxbury', 'Antique homes near the water and in the village, plus coastal exposure along the bay and Duxbury Beach.'],
+  ['Weymouth', 'Many mid-century houses with original 60 and 100 amp services that are now full.'],
+];
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Service area', item: `${site.url}/service-area/` },
+  ],
+}];
+---
+<Base title="South Shore Electrician Service Area | Scituate Electrical" description="Residential electrician based in Scituate, MA, serving Humarock, Minot, Cohasset, Hingham, Hull, Marshfield, Norwell, Hanover, Pembroke, Duxbury, and Weymouth." schema={schema}>
+  <section class="bg-ink text-white">
+    <div class="wrap pt-8 pb-14 md:pt-10 md:pb-20">
+      <nav aria-label="Breadcrumb" class="text-sm text-white/60"><a href="/" class="hover:text-white">Home</a> <span class="mx-1.5">/</span> <span class="text-white/80">Service area</span></nav>
+      <h1 class="display mt-6 text-[2.6rem] sm:text-6xl md:text-[4rem] max-w-4xl">Residential electrician for Scituate and the South Shore</h1>
+      <p class="mt-6 text-lg text-white/80 leading-relaxed max-w-2xl">We’re based in Scituate and work on homes in every part of town and in the towns next to it. Here’s what we run into most in each place.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap py-16 md:py-20 grid gap-10 md:grid-cols-[1fr_1.7fr]">
+      <h2 class="display text-4xl md:text-5xl">Electrician in Scituate, MA</h2>
+      <div class="border-t-2 border-ink">
+        {scituate.map(([t, d]) => (
+          <div class="border-b border-line py-5 grid gap-1 sm:grid-cols-[13rem_1fr] sm:gap-6">
+            <h3 class="subhead text-xl">{t}</h3>
+            <p class="text-[17px] text-ink/85 leading-relaxed" set:html={md(d)} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-fog">
+    <div class="wrap py-16 md:py-20 grid gap-10 md:grid-cols-[1fr_1.7fr]">
+      <h2 class="display text-4xl md:text-5xl">Nearby towns</h2>
+      <div class="border-t-2 border-ink">
+        {towns.map(([t, d]) => (
+          <div class="border-b border-line py-5 grid gap-1 sm:grid-cols-[13rem_1fr] sm:gap-6">
+            <h3 class="subhead text-xl">{t}, MA</h3>
+            <p class="text-[17px] text-ink/85 leading-relaxed" set:html={md(d)} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap py-12">
+      <p class="text-[17px] text-ink/85 max-w-2xl">Outside these towns? Ask. If it’s a reasonable drive and a job we do, we’ll say yes. Every job is residential: houses, condos, garages, barns, and docks.</p>
+    </div>
+  </section>
+
+  <Estimate />
+</Base>

@@ -1,16 +1,19 @@
 // Service pages are generated from this list. One page per keyword cluster.
+// Text fields accept [link text](/path/) for internal links.
 // Copy rule: plain, specific, written for South Shore houses. No invented numbers or prices.
-import panel from './assets/photos/panel-upgrade-work.jpg';
-import generator from './assets/photos/standby-generator.jpg';
+import panel from './assets/photos/clamp-meter-tools.jpg';
+import generator from './assets/photos/generator-inlet-siding.jpg';
 import ev from './assets/photos/ev-charger-cedar-wall.jpg';
 import oldHouse from './assets/photos/old-house-porch.jpg';
 import lighting from './assets/photos/kitchen-pendant-lighting.jpg';
-import repair from './assets/photos/panel-testing-multimeter.jpg';
+import repair from './assets/photos/wall-outlet.jpg';
+import heatPump from './assets/photos/heat-pump-mini-split.jpg';
 import type { ImageMetadata } from 'astro';
 
 export interface Service {
   slug: string;
   name: string; // nav + list label
+  noun: string; // with article, for question headings: 'a panel upgrade'
   h1: string;
   title: string; // <title>
   description: string; // meta description
@@ -29,17 +32,18 @@ export const services: Service[] = [
   {
     slug: 'panel-upgrades',
     name: 'Panel and service upgrades',
+    noun: 'a panel upgrade',
     h1: 'Electrical panel upgrades in Scituate, MA',
     title: 'Panel Upgrades in Scituate, MA | Scituate Electrical',
     description:
       'Panel and service upgrades in Scituate, MA: fuse box and Federal Pacific replacement, 100 to 200 amp service, and room for a heat pump or EV charger.',
     short: 'Fuse boxes, full panels, 100 to 200 amp service, room for a heat pump or an EV charger.',
     image: panel,
-    imageAlt: 'Electrician working inside an open breaker panel',
+    imageAlt: 'Clamp meter, pliers, and wire laid out on a work surface',
     answer:
       'Most panel upgrades we see in Scituate start with one of three things: an old fuse box, a panel with no open spaces left, or a new heat pump or EV charger that the existing service can’t carry. We look at what you have, do a load calculation, and tell you whether you need a new panel, more service from the utility, or neither.',
     signs: {
-      heading: 'When it’s time',
+      heading: 'Do you need a panel upgrade?',
       items: [
         'You still have screw-in fuses, or a mix of fuses and breakers.',
         'The panel is a Federal Pacific Stab-Lok or a Zinsco. Both have a long record of breakers that don’t trip when they should.',
@@ -71,7 +75,7 @@ export const services: Service[] = [
       },
       {
         q: 'Do I need 200 amps?',
-        a: 'Not always. A house with gas heat and no EV may be fine on 100 or 150 amps. The load calculation answers it. We would rather tell you that you don’t need the bigger service than sell you one.',
+        a: 'Not always. A house with gas heat and no EV may be fine on 100 or 150 amps. Adding a [heat pump](/heat-pumps/) or an [EV charger](/ev-chargers/) changes the math. The load calculation answers it. We would rather tell you that you don’t need the bigger service than sell you one.',
       },
       {
         q: 'Is a Federal Pacific panel really a problem?',
@@ -82,17 +86,18 @@ export const services: Service[] = [
   {
     slug: 'generators',
     name: 'Standby generators',
+    noun: 'a generator install',
     h1: 'Standby generator installation in Scituate, MA',
     title: 'Generator Installation in Scituate, MA | Scituate Electrical',
     description:
       'Standby generators and portable generator inlets for Scituate and South Shore homes. Transfer switches, permits, and placement above flood water.',
     short: 'Whole-house standby units, transfer switches, and inlets for a portable generator.',
     image: generator,
-    imageAlt: 'Standby generator installed next to its transfer equipment',
+    imageAlt: 'Gray electrical box mounted on vinyl siding outside a house',
     answer:
       'When a nor’easter takes the power out in Scituate, it can stay out for days. A standby generator starts on its own a few seconds after the grid drops. A portable generator with a proper inlet and interlock is the cheaper option, and it beats running extension cords through a window. We install both and help you pick.',
     signs: {
-      heading: 'Which one fits your house',
+      heading: 'Standby or portable: which fits your house?',
       items: [
         'Standby: you want the whole house, or the well pump, sump, heat, and fridge, without going outside in a storm.',
         'Standby: someone at home relies on medical equipment.',
@@ -111,7 +116,7 @@ export const services: Service[] = [
       heading: 'Placement on the coast',
       body: [
         'A generator pad that floods is a generator that won’t start. Near the harbor, the marshes, and the beaches, we look at the flood map before we pick a spot, and we raise the pad when the ground is low.',
-        'Salt spray also shortens the life of the unit. On houses right on the water we talk about which side of the house is sheltered and how often the unit should be serviced.',
+        'Salt spray also shortens the life of the unit. On houses right on the water we talk about which side of the house is sheltered and how often the unit should be serviced. If a storm already damaged the service on your house, see [storm repairs](/repairs/).',
       ],
     },
     cost: ['Standby or portable. An inlet and interlock for a portable is a fraction of a standby install.', 'Generator size, which depends on whether you want the whole house or a few circuits.', 'Distance from the generator to the panel and to the gas meter or propane tank.', 'The concrete or composite pad, and whether it needs to be raised.'],
@@ -129,6 +134,7 @@ export const services: Service[] = [
   {
     slug: 'ev-chargers',
     name: 'EV chargers',
+    noun: 'an EV charger install',
     h1: 'EV charger installation in Scituate, MA',
     title: 'EV Charger Installation in Scituate, MA | Scituate Electrical',
     description:
@@ -139,7 +145,7 @@ export const services: Service[] = [
     answer:
       'A Level 2 charger adds roughly 20 to 30 miles of range per hour, enough to refill most cars overnight. The question in an older house is whether the panel and service can carry it. We check the load first, then install the charger on its own circuit with a permit.',
     signs: {
-      heading: 'Before you buy a charger',
+      heading: 'What to know before you buy a charger',
       items: [
         'Check where you park. The charger goes on the wall closest to the car’s charge port.',
         'Hardwired chargers are usually better than plug-in ones for outdoor installs in salt air.',
@@ -163,7 +169,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: 'Will I need a panel upgrade for an EV charger?',
-        a: 'Sometimes. Many houses have the capacity already. When they don’t, a load-managing charger or a smaller circuit is often enough. The load calculation tells us.',
+        a: 'Sometimes. Many houses have the capacity already. When they don’t, a load-managing charger or a smaller circuit is often enough. The load calculation tells us. If the panel is full, see [panel upgrades](/panel-upgrades/).',
       },
       {
         q: 'Do you supply the charger?',
@@ -174,6 +180,7 @@ export const services: Service[] = [
   {
     slug: 'old-house-wiring',
     name: 'Old-house rewiring',
+    noun: 'a rewire',
     h1: 'Knob and tube and old wiring replacement in Scituate, MA',
     title: 'Knob & Tube Rewiring in Scituate, MA | Scituate Electrical',
     description:
@@ -184,7 +191,7 @@ export const services: Service[] = [
     answer:
       'A lot of Scituate’s houses were built long before anyone plugged in a space heater, and some still have knob and tube or cloth-covered wire behind the plaster. We find out what’s there, tell you what needs to go now and what can wait, and rewire through attics, basements, and closets so the walls take as little damage as possible.',
     signs: {
-      heading: 'Signs your wiring is overdue',
+      heading: 'Is your wiring overdue?',
       items: [
         'Two-prong outlets, or three-prong outlets with no ground behind them.',
         'Porcelain knobs and tubes in the attic or basement.',
@@ -207,7 +214,7 @@ export const services: Service[] = [
         'Many houses here have been added onto two or three times. That usually means three generations of wiring in one house. We trace each circuit back to the panel before quoting so the price covers what’s actually in the walls.',
       ],
     },
-    cost: ['How much of the house still has old wiring. We find out before we price it.', 'Access. Open attics and unfinished basements make it faster. Finished ceilings on both floors make it slower.', 'Plaster versus drywall, and who does the patching.', 'Whether the panel needs to be replaced at the same time.'],
+    cost: ['How much of the house still has old wiring. We find out before we price it.', 'Access. Open attics and unfinished basements make it faster. Finished ceilings on both floors make it slower.', 'Plaster versus drywall, and who does the patching.', 'Whether the [panel](/panel-upgrades/) needs to be replaced at the same time.'],
     faqs: [
       {
         q: 'Do I have to rewire the whole house at once?',
@@ -220,8 +227,57 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: 'heat-pumps',
+    name: 'Heat pump wiring',
+    noun: 'a heat pump hookup',
+    h1: 'Heat pump electrical work in Scituate, MA',
+    title: 'Heat Pump Wiring in Scituate, MA | Scituate Electrical',
+    description:
+      'Heat pump and mini-split wiring in Scituate, MA: load checks, dedicated circuits, outdoor disconnects, and panel upgrades when your service can’t carry it.',
+    short: 'Circuits, disconnects, and load checks for heat pumps and mini-splits.',
+    image: heatPump,
+    imageAlt: 'Mini-split heat pump unit mounted on a bracket against vinyl siding',
+    answer:
+      'On most heat pump jobs, the HVAC company sets the equipment and an electrician runs the power. Each outdoor unit needs its own circuit and a disconnect within sight of it, and a whole-house system can be the biggest electrical load an older house has ever had. We check the panel first, then wire it so your installer can start up on schedule.',
+    signs: {
+      heading: 'Does your panel have room for a heat pump?',
+      items: [
+        'Each outdoor unit needs its own 240-volt circuit.',
+        'Switching from oil or gas to heat pumps adds a large load the house never carried before.',
+        'A full panel or 100 amp service may need load management or a [service upgrade](/panel-upgrades/).',
+        'Ducted systems with backup electric heat strips add more load on the coldest days.',
+      ],
+    },
+    includes: [
+      'A load calculation before your HVAC contract is signed, if you want one.',
+      'Dedicated circuits sized to the equipment’s nameplate.',
+      'An outdoor disconnect within sight of each unit.',
+      'Wet-location fittings that hold up to salt air.',
+      'The permit and the town inspection, timed to your installer’s schedule.',
+    ],
+    local: {
+      heading: 'Outdoor units near the water',
+      body: [
+        'Disconnects and conduit on the ocean side of a house corrode fast. We mount them where they stay dry and serviceable and use fittings rated for wet locations.',
+        'Mass Save heat pump rebates usually run through your HVAC installer. We handle the electrical side and give them whatever they need from us.',
+      ],
+    },
+    cost: ['How many outdoor units and indoor heads the system has.', 'Distance from the panel to each outdoor unit.', 'Whether the panel has room, or the job needs a [panel upgrade](/panel-upgrades/) first.'],
+    faqs: [
+      {
+        q: 'Can my HVAC company do the wiring?',
+        a: 'Some HVAC companies have an electrician on staff; many don’t. Either way, the circuit back to your panel needs an electrical permit. We work with whoever is installing your system.',
+      },
+      {
+        q: 'Do I need a panel upgrade for a heat pump?',
+        a: 'Not always. It depends on your service size and what else it carries. A load calculation answers it before anyone orders equipment.',
+      },
+    ],
+  },
+  {
     slug: 'lighting',
     name: 'Lighting',
+    noun: 'a lighting install',
     h1: 'Lighting installation in Scituate, MA',
     title: 'Lighting Installation in Scituate, MA | Scituate Electrical',
     description:
@@ -232,7 +288,7 @@ export const services: Service[] = [
     answer:
       'Good lighting is mostly about placement. We lay out recessed lights so they light the counters and not the back of your head, put pendants at the right height over the island, and match dimmers to the bulbs so nothing flickers or hums.',
     signs: {
-      heading: 'What we install',
+      heading: 'What lighting do we install?',
       items: [
         'Recessed lights, including thin LED wafers that work in old ceilings with little space above.',
         'Kitchen pendants, under-cabinet lights, and island circuits.',
@@ -257,24 +313,25 @@ export const services: Service[] = [
     faqs: [
       {
         q: 'Can you add recessed lights without tearing up the ceiling?',
-        a: 'Usually, yes. We fish wire between holes and through the attic when there is access. Plaster ceilings take more care, and we will tell you up front if patching is likely.',
+        a: 'Usually, yes. We fish wire between holes and through the attic when there is access. Plaster ceilings take more care, and we will tell you up front if patching is likely. If the old wiring itself is the problem, see [old-house rewiring](/old-house-wiring/).',
       },
     ],
   },
   {
     slug: 'repairs',
     name: 'Repairs and troubleshooting',
+    noun: 'an electrical repair',
     h1: 'Electrical repair and troubleshooting in Scituate, MA',
     title: 'Electrical Repair in Scituate, MA | Scituate Electrical',
     description:
-      'Electrical repair in Scituate, MA: tripping breakers, dead outlets, flickering lights, and storm-damaged service masts and meters.',
+      'Electrical repair for Scituate homes: breakers that keep tripping, dead outlets, flickering lights, warm switches, and storm-damaged masts and meter sockets.',
     short: 'Dead outlets, tripping breakers, flickering lights, and storm damage.',
     image: repair,
-    imageAlt: 'Electrician testing a breaker panel with a multimeter',
+    imageAlt: 'White electrical outlet on a painted wall',
     answer:
       'Most repair calls come down to a loose connection, a failed device, or a circuit carrying more than it should. We find the cause instead of resetting the breaker and leaving. After storms, we also repair service masts and meter sockets pulled off by falling limbs so the utility can reconnect you.',
     signs: {
-      heading: 'Common calls',
+      heading: 'What are the most common repair calls?',
       items: [
         'A breaker that trips again right after you reset it.',
         'Half the outlets in a room went dead.',
@@ -292,7 +349,7 @@ export const services: Service[] = [
     local: {
       heading: 'After a storm',
       body: [
-        'When a tree takes down the wires to your house, the utility repairs their side but the mast, the meter socket, and the wiring on the house are yours. That part has to be fixed by an electrician and inspected before they can turn you back on. We prioritize those calls.',
+        'When a tree takes down the wires to your house, the utility repairs their side but the mast, the meter socket, and the wiring on the house are yours. That part has to be fixed by an electrician and inspected before they can turn you back on. We prioritize those calls. If outages are a pattern at your house, a [generator inlet or standby generator](/generators/) is worth a look.',
       ],
     },
     cost: ['Most of the cost is finding the problem. Simple failed devices are quick.', 'Storm damage to the mast or meter socket is priced as its own job, and insurance often covers it.'],

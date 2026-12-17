@@ -5,14 +5,15 @@ import Estimate from '../components/Estimate.astro';
 import { services } from '../services';
 import { site } from '../site';
 import hero from '../assets/photos/hero-shingle-cape.jpg';
-import storm from '../assets/photos/storm-line-repair.jpg';
-import tools from '../assets/photos/clamp-meter-tools.jpg';
+import storm from '../assets/photos/house-storm-sky.jpg';
+import tools from '../assets/photos/old-house-porch.jpg';
 
 const faqs = [
   { q: 'Do I need a permit for electrical work in Scituate?', a: 'For almost everything beyond swapping a fixture or a device in the same box, yes. Massachusetts requires a licensed electrician to file the permit with the town, and the town’s wiring inspector checks the work. We file it and schedule the inspection on every job that needs one.' },
   { q: 'Do you work outside Scituate?', a: `Yes. Most of our work is in Scituate, and we also take jobs in ${site.towns.slice(0, -1).join(', ')}, and ${site.towns.at(-1)}.` },
   { q: 'Can you give a price over the phone?', a: 'For simple jobs, often yes, especially if you can send photos. Panels, rewiring, and generators need a visit, because the price depends on what’s in the walls and where things are.' },
-  { q: 'Do you do commercial work?', a: 'Small commercial work, like shops and offices in the Harbor and North Scituate, yes. We are not set up for large new construction.' },
+  { q: 'Do you do commercial work?', a: 'No. We only work on homes: houses, cottages, condos, garages, barns, and docks.' },
+  { q: 'How do I check an electrician’s license in Massachusetts?', a: 'Massachusetts licenses electricians as journeymen and masters through the Division of Occupational Licensure, which has a free online license lookup. Ask any electrician for their license number and check it before work starts. Permits can only be pulled by a licensed electrician.' },
 ];
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -20,7 +21,7 @@ const faqSchema = {
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
-<Base schema={[faqSchema]}>
+<Base schema={[faqSchema, { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: `${site.url}/`, publisher: { '@id': `${site.url}/#business` } }]}>
   <!-- Hero: full-bleed house photo, hard-edged ink panel bottom-left -->
   <section class="relative bg-ink">
     <Image quality={68} src={hero} alt="Gray-shingled Cape-style house with blue hydrangeas along the front walk" widths={[640, 1024, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="w-full h-[42vh] min-h-[280px] md:h-[78vh] md:min-h-[560px] md:max-h-[860px] object-cover object-[60%_40%] md:object-[50%_40%]" />
@@ -28,7 +29,7 @@ const faqSchema = {
       <div class="wrap max-md:!px-0">
         <div class="bg-ink text-white md:max-w-[40rem] px-5 pt-7 pb-8 md:px-10 md:pt-10 md:pb-11 border-t-[6px] border-lamp">
           <h1 class="display text-[2.6rem] sm:text-6xl md:text-[4.1rem]">The Scituate electrician for old houses, salt air, and storm season.</h1>
-          <p class="mt-5 text-lg text-white/80 leading-relaxed max-w-[34rem]">Panel upgrades, standby generators, EV chargers, rewiring, and repairs for homes in Scituate and the towns around it. Permit and inspection on every job that needs one.</p>
+          <p class="mt-5 text-lg text-white/80 leading-relaxed max-w-[34rem]">Panel upgrades, generators, heat pump and EV charger circuits, rewiring, and repairs for homes in Scituate and the towns around it. Permit and inspection on every job that needs one.</p>
           <div class="mt-7 flex flex-wrap gap-3">
             <a href="#estimate" class="btn btn-lamp">Get an estimate</a>
             {site.phone ? <a href={site.phoneHref} class="btn btn-ghost text-white">Call {site.phone}</a> : <a href="#services" class="btn btn-ghost text-white">What we do</a>}
@@ -43,7 +44,7 @@ const faqSchema = {
     <div class="wrap py-16 md:py-24">
       <div class="grid gap-6 md:grid-cols-[1fr_1.6fr] items-end">
         <h2 class="display text-5xl md:text-6xl">What we do</h2>
-        <p class="text-lg text-slate leading-relaxed max-w-xl">Residential work, mostly. If your project isn’t on this list, ask anyway. Small jobs are welcome.</p>
+        <p class="text-lg text-slate leading-relaxed max-w-xl">Homes only, from a single outlet to a full rewire. If your project isn’t on this list, ask anyway. Small jobs are welcome.</p>
       </div>
       <ol class="mt-12 border-t-2 border-ink">
         {services.map((s) => (
@@ -62,7 +63,7 @@ const faqSchema = {
   <!-- The coast: uneven split, real specifics -->
   <section class="bg-fog">
     <div class="wrap py-16 md:py-24 grid gap-10 md:grid-cols-[1.25fr_1fr] items-center">
-      <Image quality={68} src={storm} alt="Line crew in a bucket truck repairing overhead wires" widths={[640, 1000, 1400]} sizes="(min-width: 768px) 55vw, 100vw" class="w-full aspect-[4/3] object-cover" />
+      <Image quality={68} src={storm} alt="House with its lights on under a dark storm sky" widths={[640, 1000, 1400]} sizes="(min-width: 768px) 55vw, 100vw" class="w-full aspect-[4/3] object-cover" />
       <div>
         <h2 class="display text-4xl md:text-5xl">Living on the coast is hard on wiring.</h2>
         <div class="prose-se mt-6 text-[17px] text-ink/85">
@@ -107,10 +108,11 @@ const faqSchema = {
       </div>
       <div>
         <h3 class="subhead text-2xl">And nearby South Shore towns</h3>
+        <p class="mt-2 text-slate">What we see in each town: <a href="/service-area/" class="link text-ink font-semibold">service area</a>.</p>
         <ul class="mt-6 grid grid-cols-2 gap-y-2 gap-x-6 max-w-md text-[17px]">
           {site.towns.map((t) => <li class="border-b border-line pb-2">{t}</li>)}
         </ul>
-        <Image quality={68} src={tools} alt="Clamp meter, pliers, and wire on a work surface" widths={[600, 900]} sizes="(min-width: 768px) 40vw, 100vw" class="mt-10 w-full aspect-[16/9] object-cover" />
+        <Image quality={68} src={tools} alt="Gray-shingled house with a wide front porch" widths={[600, 900]} sizes="(min-width: 768px) 40vw, 100vw" class="mt-10 w-full aspect-[16/9] object-cover" />
       </div>
     </div>
   </section>

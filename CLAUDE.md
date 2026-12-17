@@ -1,6 +1,6 @@
 # Scituate Electrical website
 
-Residential electrician based in Scituate, MA. Business context, design rules, and research live in `~/Developer/jake-os/scituate-electrical-agent/` (start with `AGENT.md` and `brand/DESIGN.md`). Process lives in `~/Developer/jake-os/website-agent/AGENT.md`.
+Residential-only electrician based in Scituate, MA. Nothing on the site may suggest commercial work, including photos. Business context, design rules, and research live in `~/Developer/jake-os/scituate-electrical-agent/` (start with `AGENT.md` and `brand/DESIGN.md`). Process lives in `~/Developer/jake-os/website-agent/AGENT.md`.
 
 ## Facts
 - Business facts and contact details: `src/site.ts`. Null values are hidden on the site. Never fill them with guesses.
@@ -15,6 +15,8 @@ Residential electrician based in Scituate, MA. Business context, design rules, a
 | /ev-chargers/ | EV charger installation Scituate MA | level 2 charger install, Tesla wall connector install |
 | /old-house-wiring/ | knob and tube replacement Scituate | rewiring old house Massachusetts, two-prong outlets |
 | /lighting/ | lighting installation Scituate MA | recessed lighting install, dock lighting |
+| /heat-pumps/ | heat pump electrician Scituate MA | mini split wiring, heat pump disconnect, panel for heat pump |
+| /service-area/ | electrician near Scituate / South Shore | electrician Cohasset MA, electrician Marshfield MA, Hingham, Hull, Norwell, Duxbury |
 | /repairs/ | electrical repair Scituate MA | storm damage service mast repair, breaker keeps tripping |
 
 ## Next pages (BOFU first)

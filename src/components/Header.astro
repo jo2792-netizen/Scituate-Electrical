@@ -15,7 +15,7 @@ const short: Record<string, string> = { 'panel-upgrades': 'Panels', generators: 
           <li><a href={`/${s.slug}/`} class:list={['hover:text-lamp', path.startsWith(`/${s.slug}`) && 'text-lamp']}>{short[s.slug]}</a></li>
         ))}
         <li><a href="/#services" class="hover:text-lamp">All services</a></li>
-        <li><a href="/#area" class="hover:text-lamp">Towns</a></li>
+        <li><a href="/service-area/" class:list={['hover:text-lamp', path.startsWith('/service-area') && 'text-lamp']}>Towns</a></li>
       </ul>
     </nav>
     <div class="flex items-center gap-3">

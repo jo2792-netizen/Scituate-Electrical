@@ -7,6 +7,7 @@ import heroImg from '../assets/photos/hero-shingle-cape.jpg';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../site';
+import { services } from '../services';
 import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 
 interface Props {
@@ -33,6 +34,13 @@ const business = {
   description: site.description,
   address: { '@type': 'PostalAddress', addressLocality: site.town, addressRegion: site.state, postalCode: site.zip, addressCountry: 'US' },
   areaServed: [site.town, ...site.towns].map((t) => ({ '@type': 'City', name: `${t}, MA` })),
+  geo: { '@type': 'GeoCoordinates', latitude: 42.1959, longitude: -70.7256 },
+  knowsAbout: ['Residential electrical work', 'Electrical panel upgrades', 'Standby generators', 'EV charger installation', 'Heat pump wiring', 'Knob and tube replacement', 'Massachusetts Electrical Code'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Residential electrical services',
+    itemListElement: services.map((sv) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: sv.name, url: `${site.url}/${sv.slug}/` } })),
+  },
   ...(site.phone ? { telephone: site.phone } : {}),
   ...(site.email ? { email: site.email } : {}),
 };
