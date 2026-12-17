@@ -48,7 +48,10 @@ const schema = [
         <p class="mt-6 text-lg text-white/80 leading-relaxed max-w-xl [&_a]:text-white" set:html={md(s.answer)} />
         <a href="#estimate" class="btn btn-lamp mt-8">Get an estimate</a>
       </div>
-      <Image quality={68} src={s.image} alt={s.imageAlt} widths={[600, 900, 1200]} sizes="(min-width: 768px) 45vw, 100vw" loading="eager" class="w-full aspect-[4/3] object-cover border-b-[6px] border-lamp" />
+      <figure>
+        <Image quality={68} src={s.image} alt={s.imageAlt} widths={[600, 900, 1200]} sizes="(min-width: 768px) 45vw, 100vw" loading="eager" class="w-full aspect-[4/3] object-cover border-b-[6px] border-lamp" />
+        {s.caption && <figcaption class="mt-2 text-xs text-white/55 [&_a]:underline" set:html={s.caption} />}
+      </figure>
     </div>
   </section>
 

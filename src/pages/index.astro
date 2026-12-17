@@ -4,9 +4,9 @@ import Base from '../layouts/Base.astro';
 import Estimate from '../components/Estimate.astro';
 import { services } from '../services';
 import { site } from '../site';
-import hero from '../assets/photos/hero-shingle-cape.jpg';
-import storm from '../assets/photos/house-storm-sky.jpg';
-import tools from '../assets/photos/old-house-porch.jpg';
+import hero from '../assets/photos/scituate-harbor-dusk.jpg';
+import storm from '../assets/photos/scituate-blizzard-1978.jpg';
+import humarock from '../assets/photos/humarock-aerial.jpg';
 
 const faqs = [
   { q: 'Do I need a permit for electrical work in Scituate?', a: 'For almost everything beyond swapping a fixture or a device in the same box, yes. Massachusetts requires a licensed electrician to file the permit with the town, and the town’s wiring inspector checks the work. We file it and schedule the inspection on every job that needs one.' },
@@ -22,12 +22,12 @@ const faqSchema = {
 };
 ---
 <Base schema={[faqSchema, { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: `${site.url}/`, publisher: { '@id': `${site.url}/#business` } }]}>
-  <!-- Hero: full-bleed house photo, hard-edged ink panel bottom-left -->
+  <!-- Hero: full-bleed photo of Scituate Harbor, hard-edged ink panel bottom-right (houses and the lighthouse sit on the left) -->
   <section class="relative bg-ink">
-    <Image quality={68} src={hero} alt="Gray-shingled Cape-style house with blue hydrangeas along the front walk" widths={[640, 1024, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="w-full h-[42vh] min-h-[280px] md:h-[78vh] md:min-h-[560px] md:max-h-[860px] object-cover object-[60%_40%] md:object-[50%_40%]" />
+    <Image quality={68} src={hero} alt="Houses along Scituate Harbor at dusk, with Old Scituate Light at the end of the point" widths={[640, 1024, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" class="w-full h-[42vh] min-h-[280px] md:h-[78vh] md:min-h-[560px] md:max-h-[860px] object-cover object-[25%_20%] md:object-[0%_20%]" />
     <div class="md:absolute md:inset-x-0 md:bottom-0 -mt-10 md:mt-0 relative">
       <div class="wrap max-md:!px-0">
-        <div class="bg-ink text-white md:max-w-[40rem] px-5 pt-7 pb-8 md:px-10 md:pt-10 md:pb-11 border-t-[6px] border-lamp">
+        <div class="bg-ink text-white md:max-w-[40rem] md:ml-auto px-5 pt-7 pb-8 md:px-10 md:pt-10 md:pb-11 border-t-[6px] border-lamp">
           <h1 class="display text-[2.6rem] sm:text-6xl md:text-[4.1rem]">The Scituate electrician for old houses, salt air, and storm season.</h1>
           <p class="mt-5 text-lg text-white/80 leading-relaxed max-w-[34rem]">Panel upgrades, generators, heat pump and EV charger circuits, rewiring, and repairs for homes in Scituate and the towns around it. Permit and inspection on every job that needs one.</p>
           <div class="mt-7 flex flex-wrap gap-3">
@@ -63,7 +63,10 @@ const faqSchema = {
   <!-- The coast: uneven split, real specifics -->
   <section class="bg-fog">
     <div class="wrap py-16 md:py-24 grid gap-10 md:grid-cols-[1.25fr_1fr] items-center">
-      <Image quality={68} src={storm} alt="House with its lights on under a dark storm sky" widths={[640, 1000, 1400]} sizes="(min-width: 768px) 55vw, 100vw" class="w-full aspect-[4/3] object-cover" />
+      <figure>
+        <Image quality={68} src={storm} alt="Waterfront houses in Scituate after the Blizzard of 1978, with debris and standing water in front" widths={[640, 1000, 1453]} sizes="(min-width: 768px) 55vw, 100vw" class="w-full aspect-[4/3] object-cover" />
+        <figcaption class="mt-2 text-sm text-slate">Scituate after the Blizzard of 1978. Photo: U.S. Army Corps of Engineers, public domain.</figcaption>
+      </figure>
       <div>
         <h2 class="display text-4xl md:text-5xl">Living on the coast is hard on wiring.</h2>
         <div class="prose-se mt-6 text-[17px] text-ink/85">
@@ -112,7 +115,10 @@ const faqSchema = {
         <ul class="mt-6 grid grid-cols-2 gap-y-2 gap-x-6 max-w-md text-[17px]">
           {site.towns.map((t) => <li class="border-b border-line pb-2">{t}</li>)}
         </ul>
-        <Image quality={68} src={tools} alt="Gray-shingled house with a wide front porch" widths={[600, 900]} sizes="(min-width: 768px) 40vw, 100vw" class="mt-10 w-full aspect-[16/9] object-cover" />
+        <figure class="mt-10">
+          <Image quality={68} src={humarock} alt="Aerial view of Humarock: a long row of beach houses between the ocean and the South River marsh" widths={[600, 900, 1200]} sizes="(min-width: 768px) 40vw, 100vw" class="w-full aspect-[16/9] object-cover" />
+          <figcaption class="mt-2 text-sm text-slate [&_a]:underline">Humarock from the air. Photo: <a href="https://commons.wikimedia.org/wiki/File:Humarock_-_Scituate_Aerial_(50292930248).jpg" rel="nofollow">formulanone</a>, CC BY-SA 2.0.</figcaption>
+        </figure>
       </div>
     </div>
   </section>

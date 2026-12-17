@@ -4,7 +4,7 @@
 import panel from './assets/photos/clamp-meter-tools.jpg';
 import generator from './assets/photos/generator-inlet-siding.jpg';
 import ev from './assets/photos/ev-charger-cedar-wall.jpg';
-import oldHouse from './assets/photos/old-house-porch.jpg';
+import oldHouse from './assets/photos/greenbush-benjamin-james-house.jpg';
 import lighting from './assets/photos/kitchen-pendant-lighting.jpg';
 import repair from './assets/photos/wall-outlet.jpg';
 import heatPump from './assets/photos/heat-pump-mini-split.jpg';
@@ -20,6 +20,7 @@ export interface Service {
   short: string; // one line for the homepage list
   image: ImageMetadata;
   imageAlt: string;
+  caption?: string; // shown under the photo; HTML allowed (photo credits)
   answer: string; // answer-first opening paragraph
   signs: { heading: string; items: string[] };
   includes: string[];
@@ -187,7 +188,8 @@ export const services: Service[] = [
       'Knob and tube removal and rewiring for older Scituate homes. Two-prong outlets, ungrounded circuits, and room-by-room rewires with minimal wall damage.',
     short: 'Knob and tube, two-prong outlets, cloth wire, and rewires done room by room.',
     image: oldHouse,
-    imageAlt: 'Older gray-shingled house with a wide front porch',
+    imageAlt: 'The Capt. Benjamin James House, a shingled colonial in Greenbush, Scituate',
+    caption: 'Capt. Benjamin James House, Greenbush. Photo: <a href="https://commons.wikimedia.org/wiki/File:Capt._Benjamin_James_House.jpg" rel="nofollow">Electrachrome</a>, CC BY-SA 3.0',
     answer:
       'A lot of Scituate’s houses were built long before anyone plugged in a space heater, and some still have knob and tube or cloth-covered wire behind the plaster. We find out what’s there, tell you what needs to go now and what can wait, and rewire through attics, basements, and closets so the walls take as little damage as possible.',
     signs: {
