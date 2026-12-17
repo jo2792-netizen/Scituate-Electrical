@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Estimate from '../components/Estimate.astro';
+import { services, type Service } from '../services';
+import { site } from '../site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const others = services.filter((o) => o.slug !== s.slug);
+const url = `${site.url}/${s.slug}/`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.name,
+    serviceType: s.name,
+    description: s.description,
+    url,
+    provider: { '@id': `${site.url}/#business` },
+    areaServed: [site.town, ...site.towns].map((t) => ({ '@type': 'City', name: `${t}, MA` })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: s.name, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base title={s.title} description={s.description} image={s.image} schema={schema}>
+  <section class="bg-ink text-white">
+    <div class="wrap pt-8 pb-14 md:pt-10 md:pb-20 grid gap-10 md:grid-cols-[1.1fr_1fr] items-end">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-sm text-white/60"><a href="/" class="hover:text-white">Home</a> <span class="mx-1.5">/</span> <span class="text-white/80">{s.name}</span></nav>
+        <h1 class="display mt-6 text-[2.6rem] sm:text-6xl md:text-[4rem]">{s.h1}</h1>
+        <p class="mt-6 text-lg text-white/80 leading-relaxed max-w-xl">{s.answer}</p>
+        <a href="#estimate" class="btn btn-lamp mt-8">Get an estimate</a>
+      </div>
+      <Image quality={68} src={s.image} alt={s.imageAlt} widths={[600, 900, 1200]} sizes="(min-width: 768px) 45vw, 100vw" loading="eager" class="w-full aspect-[4/3] object-cover border-b-[6px] border-lamp" />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap py-16 md:py-20 grid gap-12 md:grid-cols-2">
+      <div>
+        <h2 class="display text-4xl md:text-5xl">{s.signs.heading}</h2>
+        <ul class="mt-8 border-t-2 border-ink">
+          {s.signs.items.map((i) => { const m = i.match(/^([^:]{3,28}): (.*)$/); return <li class="border-b border-line py-4 text-[17px] leading-relaxed">{m ? <><strong class="font-bold">{m[1]}:</strong> {m[2]}</> : i}</li>; })}
+        </ul>
+      </div>
+      <div class="md:pt-2">
+        <h2 class="display text-4xl md:text-5xl">What’s included</h2>
+        <ul class="mt-8 space-y-4">
+          {s.includes.map((i) => (
+            <li class="flex gap-4 text-[17px] leading-relaxed"><svg class="mt-1.5 shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#c99600" stroke-width="2.5"/></svg>{i}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-fog">
+    <div class="wrap py-16 md:py-20 grid gap-8 md:grid-cols-[1fr_1.6fr]">
+      <h2 class="display text-4xl md:text-5xl">{s.local.heading}</h2>
+      <div class="prose-se text-[17px] text-ink/85 max-w-2xl">{s.local.body.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap pt-16 md:pt-20 grid gap-8 md:grid-cols-[1fr_1.6fr]">
+      <h2 class="display text-4xl md:text-5xl">What drives the price</h2>
+      <div>
+        <p class="text-[17px] text-ink/85 leading-relaxed max-w-2xl">Every house is different, so we price after we’ve seen it. These are the things that move the number most:</p>
+        <ul class="mt-5 space-y-3 max-w-2xl">
+          {s.cost.map((c) => <li class="flex gap-3 text-[17px] leading-relaxed"><span class="mt-[0.6em] h-[3px] w-3 shrink-0 bg-lamp-dark"></span>{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap py-16 md:py-20 grid gap-10 md:grid-cols-[1fr_1.6fr]">
+      <h2 class="display text-4xl md:text-5xl">Questions</h2>
+      <div class="border-t-2 border-ink">
+        {s.faqs.map((f) => (
+          <details class="border-b border-line" open>
+            <summary class="flex justify-between gap-6 py-5 subhead text-xl">{f.q}<span class="plus text-2xl leading-none transition-transform" aria-hidden="true">+</span></summary>
+            <p class="pb-6 -mt-1 text-[17px] text-ink/85 leading-relaxed max-w-2xl">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="wrap py-12">
+      <h2 class="subhead text-xl">Other work we do</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-[17px]">
+        {others.map((o) => <li><a href={`/${o.slug}/`} class="link font-semibold">{o.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Estimate preset={s.slug} />
+</Base>

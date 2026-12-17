@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Estimate from '../components/Estimate.astro';
+import { services } from '../services';
+import { site } from '../site';
+import hero from '../assets/photos/hero-shingle-cape.jpg';
+import storm from '../assets/photos/storm-line-repair.jpg';
+import tools from '../assets/photos/clamp-meter-tools.jpg';
+
+const faqs = [
+  { q: 'Do I need a permit for electrical work in Scituate?', a: 'For almost everything beyond swapping a fixture or a device in the same box, yes. Massachusetts requires a licensed electrician to file the permit with the town, and the town’s wiring inspector checks the work. We file it and schedule the inspection on every job that needs one.' },
+  { q: 'Do you work outside Scituate?', a: `Yes. Most of our work is in Scituate, and we also take jobs in ${site.towns.slice(0, -1).join(', ')}, and ${site.towns.at(-1)}.` },
+  { q: 'Can you give a price over the phone?', a: 'For simple jobs, often yes, especially if you can send photos. Panels, rewiring, and generators need a visit, because the price depends on what’s in the walls and where things are.' },
+  { q: 'Do you do commercial work?', a: 'Small commercial work, like shops and offices in the Harbor and North Scituate, yes. We are not set up for large new construction.' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base schema={[faqSchema]}>
+  <!-- Hero: full-bleed house photo, hard-edged ink panel bottom-left -->
+  <section class="relative bg-ink">
+    <Image quality={68} src={hero} alt="Gray-shingled Cape-style house with blue hydrangeas along the front walk" widths={[640, 1024, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="w-full h-[42vh] min-h-[280px] md:h-[78vh] md:min-h-[560px] md:max-h-[860px] object-cover object-[60%_40%] md:object-[50%_40%]" />
+    <div class="md:absolute md:inset-x-0 md:bottom-0 -mt-10 md:mt-0 relative">
+      <div class="wrap max-md:!px-0">
+        <div class="bg-ink text-white md:max-w-[40rem] px-5 pt-7 pb-8 md:px-10 md:pt-10 md:pb-11 border-t-[6px] border-lamp">
+          <h1 class="display text-[2.6rem] sm:text-6xl md:text-[4.1rem]">The Scituate electrician for old houses, salt air, and storm season.</h1>
+          <p class="mt-5 text-lg text-white/80 leading-relaxed max-w-[34rem]">Panel upgrades, standby generators, EV chargers, rewiring, and repairs for homes in Scituate and the towns around it. Permit and inspection on every job that needs one.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#estimate" class="btn btn-lamp">Get an estimate</a>
+            {site.phone ? <a href={site.phoneHref} class="btn btn-ghost text-white">Call {site.phone}</a> : <a href="#services" class="btn btn-ghost text-white">What we do</a>}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services as rows, not cards -->
+  <section id="services" class="scroll-mt-16">
+    <div class="wrap py-16 md:py-24">
+      <div class="grid gap-6 md:grid-cols-[1fr_1.6fr] items-end">
+        <h2 class="display text-5xl md:text-6xl">What we do</h2>
+        <p class="text-lg text-slate leading-relaxed max-w-xl">Residential work, mostly. If your project isn’t on this list, ask anyway. Small jobs are welcome.</p>
+      </div>
+      <ol class="mt-12 border-t-2 border-ink">
+        {services.map((s) => (
+          <li class="border-b border-line">
+            <a href={`/${s.slug}/`} class="group grid gap-1 md:gap-8 md:grid-cols-[minmax(0,22rem)_1fr_auto] items-baseline py-6 md:py-7">
+              <span class="subhead text-2xl md:text-[1.75rem] group-hover:underline decoration-lamp decoration-[3px] underline-offset-4">{s.name}</span>
+              <span class="text-slate text-[17px] leading-relaxed">{s.short}</span>
+              <span class="hidden md:inline font-semibold text-[15px] whitespace-nowrap group-hover:text-lamp-dark">Details</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- The coast: uneven split, real specifics -->
+  <section class="bg-fog">
+    <div class="wrap py-16 md:py-24 grid gap-10 md:grid-cols-[1.25fr_1fr] items-center">
+      <Image quality={68} src={storm} alt="Line crew in a bucket truck repairing overhead wires" widths={[640, 1000, 1400]} sizes="(min-width: 768px) 55vw, 100vw" class="w-full aspect-[4/3] object-cover" />
+      <div>
+        <h2 class="display text-4xl md:text-5xl">Living on the coast is hard on wiring.</h2>
+        <div class="prose-se mt-6 text-[17px] text-ink/85">
+          <p>Salt air eats outdoor meter sockets, panel covers, and cheap light fixtures. Basements near the marsh take water in big storms. And when a nor’easter brings down a limb, the mast and meter on your house are your responsibility, not the utility’s.</p>
+          <p>We plan for all of it: corrosion-resistant fittings outside, panels and generators placed above where the water goes, and quick repairs to storm-damaged service so the utility can reconnect you.</p>
+        </div>
+        <p class="mt-6 font-semibold"><a href="/generators/" class="link">Standby generators</a> <span class="text-slate mx-2">/</span> <a href="/repairs/" class="link">Storm repairs</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How a job goes: a real sequence, so numbers are earned -->
+  <section>
+    <div class="wrap py-16 md:py-24">
+      <h2 class="display text-5xl md:text-6xl">How a job goes</h2>
+      <ol class="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-4">
+        {[
+          ['You send us the details', 'A few sentences and a photo or two. Panel labels and the meter are the most useful pictures.'],
+          ['We look and price it', 'For anything bigger than a repair, we come out. You get a written price, broken out by line item.'],
+          ['Permit, then the work', 'We file the permit with the town before we start, and we clean up every day we’re there.'],
+          ['Inspection and handoff', 'The wiring inspector signs off. You get photos of the finished work and a labeled panel.'],
+        ].map(([t, d], i) => (
+          <li class="border-t-2 border-ink pt-5">
+            <span class="display text-4xl text-lamp-dark">{i + 1}</span>
+            <h3 class="subhead text-xl mt-3">{t}</h3>
+            <p class="mt-2 text-slate leading-relaxed">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Service area -->
+  <section id="area" class="bg-fog scroll-mt-16">
+    <div class="wrap py-16 md:py-24 grid gap-12 md:grid-cols-[1fr_1fr]">
+      <div>
+        <h2 class="display text-5xl md:text-6xl">Based in Scituate</h2>
+        <p class="mt-6 text-lg text-ink/85 leading-relaxed max-w-lg">We live and work here, so a second look never means a long drive. Every part of town:</p>
+        <ul class="mt-6 grid grid-cols-2 gap-y-2 gap-x-6 max-w-md text-[17px]">
+          {site.villages.map((v) => <li class="border-b border-line pb-2">{v}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h3 class="subhead text-2xl">And nearby South Shore towns</h3>
+        <ul class="mt-6 grid grid-cols-2 gap-y-2 gap-x-6 max-w-md text-[17px]">
+          {site.towns.map((t) => <li class="border-b border-line pb-2">{t}</li>)}
+        </ul>
+        <Image quality={68} src={tools} alt="Clamp meter, pliers, and wire on a work surface" widths={[600, 900]} sizes="(min-width: 768px) 40vw, 100vw" class="mt-10 w-full aspect-[16/9] object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap py-16 md:py-24 grid gap-10 md:grid-cols-[1fr_1.6fr]">
+      <h2 class="display text-5xl md:text-6xl">Questions we get</h2>
+      <div class="border-t-2 border-ink">
+        {faqs.map((f) => (
+          <details class="border-b border-line group">
+            <summary class="flex justify-between gap-6 py-5 subhead text-xl">{f.q}<span class="plus text-2xl leading-none transition-transform" aria-hidden="true">+</span></summary>
+            <p class="pb-6 -mt-1 text-[17px] text-ink/85 leading-relaxed max-w-2xl">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Estimate />
+</Base>

@@ -1,0 +1,25 @@
+# Scituate Electrical website
+
+Residential electrician based in Scituate, MA. Business context, design rules, and research live in `~/Developer/jake-os/scituate-electrical-agent/` (start with `AGENT.md` and `brand/DESIGN.md`). Process lives in `~/Developer/jake-os/website-agent/AGENT.md`.
+
+## Facts
+- Business facts and contact details: `src/site.ts`. Null values are hidden on the site. Never fill them with guesses.
+- Service pages are generated from `src/services.ts` (one page per keyword cluster).
+
+## Keyword map
+| Page | Primary keyword | Secondary |
+|---|---|---|
+| / | electrician Scituate MA | electrician near me South Shore, Scituate electrical contractor |
+| /panel-upgrades/ | panel upgrade Scituate MA | 200 amp service upgrade, fuse box replacement, Federal Pacific panel replacement |
+| /generators/ | generator installation Scituate MA | standby generator South Shore, generator inlet interlock |
+| /ev-chargers/ | EV charger installation Scituate MA | level 2 charger install, Tesla wall connector install |
+| /old-house-wiring/ | knob and tube replacement Scituate | rewiring old house Massachusetts, two-prong outlets |
+| /lighting/ | lighting installation Scituate MA | recessed lighting install, dock lighting |
+| /repairs/ | electrical repair Scituate MA | storm damage service mast repair, breaker keeps tripping |
+
+## Next pages (BOFU first)
+Town pages only once there's real local work to show (Cohasset, Marshfield, Hingham, Norwell). No thin doorway pages.
+
+## Links
+- Repo: TBD
+- Vercel: TBD

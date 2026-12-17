@@ -1,0 +1,26 @@
+---
+import { services } from '../services';
+import { site } from '../site';
+const path = Astro.url.pathname;
+const short: Record<string, string> = { 'panel-upgrades': 'Panels', generators: 'Generators', 'ev-chargers': 'EV chargers', 'old-house-wiring': 'Rewiring' };
+---
+<header class="sticky top-0 z-40 bg-ink text-white border-b border-white/10">
+  <div class="wrap flex items-center justify-between h-16 md:h-[72px] gap-4">
+    <a href="/" class="shrink-0" aria-label="Scituate Electrical, home">
+      <img src="/logo-horizontal-reverse.svg" alt="Scituate Electrical" width="230" height="56" class="h-10 md:h-12 w-auto" />
+    </a>
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-6 text-[15px] font-semibold">
+        {services.slice(0, 4).map((s) => (
+          <li><a href={`/${s.slug}/`} class:list={['hover:text-lamp', path.startsWith(`/${s.slug}`) && 'text-lamp']}>{short[s.slug]}</a></li>
+        ))}
+        <li><a href="/#services" class="hover:text-lamp">All services</a></li>
+        <li><a href="/#area" class="hover:text-lamp">Towns</a></li>
+      </ul>
+    </nav>
+    <div class="flex items-center gap-3">
+      {site.phone && <a href={site.phoneHref} class="hidden md:inline font-bold hover:text-lamp">{site.phone}</a>}
+      <a href="#estimate" class="btn btn-lamp !min-h-10 !py-2 !px-4 text-[15px]">Get an estimate</a>
+    </div>
+  </div>
+</header>
