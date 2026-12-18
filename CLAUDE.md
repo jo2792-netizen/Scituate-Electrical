@@ -17,6 +17,8 @@ Residential-only electrician based in Scituate, MA. Nothing on the site may sugg
 | /lighting/ | lighting installation Scituate MA | recessed lighting install, dock lighting |
 | /heat-pumps/ | heat pump electrician Scituate MA | mini split wiring, heat pump disconnect, panel for heat pump |
 | /service-area/ | electrician near Scituate / South Shore | electrician Cohasset MA, electrician Marshfield MA, Hingham, Hull, Norwell, Duxbury |
+| /remodels/ | electrician for remodel Scituate MA | kitchen remodel electrician, addition wiring, basement finishing electrician |
+| /safety-upgrades/ | smoke detector installation Scituate MA | hardwired smoke alarms, CO alarm, 26F smoke inspection, whole house surge protector |
 | /repairs/ | electrical repair Scituate MA | storm damage service mast repair, breaker keeps tripping |
 
 ## Next pages (BOFU first)

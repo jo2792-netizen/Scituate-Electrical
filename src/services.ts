@@ -8,6 +8,8 @@ import oldHouse from './assets/photos/greenbush-benjamin-james-house.jpg';
 import lighting from './assets/photos/kitchen-pendant-lighting.jpg';
 import repair from './assets/photos/wall-outlet.jpg';
 import heatPump from './assets/photos/heat-pump-mini-split.jpg';
+import remodel from './assets/photos/kitchen-remodel-in-progress.jpg';
+import smoke from './assets/photos/smoke-alarm-ceiling.jpg';
 import type { ImageMetadata } from 'astro';
 
 export interface Service {
@@ -284,7 +286,7 @@ export const services: Service[] = [
     title: 'Lighting Installation in Scituate, MA | Scituate Electrical',
     description:
       'Recessed lights, kitchen pendants, under-cabinet lighting, dimmers, and outdoor and dock lighting for homes in Scituate and the South Shore.',
-    short: 'Recessed and kitchen lighting, dimmers, outdoor, porch, and dock lights.',
+    short: 'Recessed and kitchen lighting, LED retrofits, dimmers, and outdoor and dock lights.',
     image: lighting,
     imageAlt: 'Kitchen island lit by two pendant lights and recessed ceiling lights',
     answer:
@@ -295,7 +297,8 @@ export const services: Service[] = [
         'Recessed lights, including thin LED wafers that work in old ceilings with little space above.',
         'Kitchen pendants, under-cabinet lights, and island circuits.',
         'Dimmers and smart switches that work with the bulbs you have.',
-        'Porch, landscape, and motion lights.',
+        'Porch, landscape, and motion-sensor security lights.',
+        'LED retrofits for old recessed cans, fluorescent fixtures, and outdoor floodlights.',
         'Dock and boathouse lighting with fittings rated for wet, salty air.',
       ],
     },
@@ -316,6 +319,106 @@ export const services: Service[] = [
       {
         q: 'Can you add recessed lights without tearing up the ceiling?',
         a: 'Usually, yes. We fish wire between holes and through the attic when there is access. Plaster ceilings take more care, and we will tell you up front if patching is likely. If the old wiring itself is the problem, see [old-house rewiring](/old-house-wiring/).',
+      },
+    ],
+  },
+  {
+    slug: 'remodels',
+    name: 'Remodels and additions',
+    noun: 'remodel wiring',
+    h1: 'Electrician for remodels and additions in Scituate, MA',
+    title: 'Remodel Electrician in Scituate, MA | Scituate Electrical',
+    description:
+      'Electrical work for kitchen and bathroom remodels, additions, and finished basements in Scituate, MA. Load checks, new circuits, permits, and inspections.',
+    short: 'Kitchens, bathrooms, additions, and finished basements, wired to current code.',
+    image: remodel,
+    imageAlt: 'Kitchen in the middle of a remodel, with cabinets and counters covered in plastic',
+    answer:
+      'A remodel is the cheapest time to fix wiring, because the walls are already open. We work with you or your contractor from the start: check whether the [panel](/panel-upgrades/) can carry the new load, lay out circuits and outlets before the drywall goes up, and pass the rough and final inspections on schedule so the rest of the job doesn’t wait on us.',
+    signs: {
+      heading: 'What remodel work do we wire?',
+      items: [
+        'Kitchens: countertop and island circuits, appliance circuits, under-cabinet and recessed [lighting](/lighting/).',
+        'Bathrooms: a dedicated circuit, GFCI protection, exhaust fans, heated floors, and vanity lights.',
+        'Additions, dormers, and sunrooms, including the load check for the whole house.',
+        'Finished basements and bonus rooms over the garage.',
+        'Garage and workshop circuits, and wiring for a sauna, hot tub, or pool equipment.',
+        'In-law apartments and other living space added to a house.',
+      ],
+    },
+    includes: [
+      'A walk-through of the plans, with you or your builder, before demo.',
+      'A load calculation so the new rooms don’t overload the panel.',
+      'Rough wiring scheduled around the framers, plumbers, and insulators.',
+      'Old wiring in the opened walls flagged, so you can decide while it’s easy to reach.',
+      'The permit, the rough inspection, and the final inspection.',
+    ],
+    local: {
+      heading: 'Opening up an old house',
+      body: [
+        'Remodels in Scituate’s older houses often turn up cloth-covered wire, ungrounded circuits, or knob and tube once the walls come down. We tell you what we find right away and price replacing it while the framing is open, which costs far less than [rewiring later](/old-house-wiring/).',
+        'In flood zones near the harbor and the marsh, new outlets, panels, and equipment in basements and low floors may need to go higher than you’d expect. We check before rough wiring starts.',
+      ],
+    },
+    cost: ['How many new circuits the rooms need, and whether the panel has space for them.', 'Whether the service has to be upgraded to carry an addition.', 'Open walls versus fishing wire through finished ones.', 'How much old wiring turns up once demo starts.'],
+    faqs: [
+      {
+        q: 'Do I need an electrician before the contractor starts?',
+        a: 'It helps. A quick look at the panel and the plans before demo tells you whether the house can carry the new kitchen or addition, and avoids a surprise service upgrade halfway through.',
+      },
+      {
+        q: 'Can my general contractor pull the electrical permit?',
+        a: 'No. In Massachusetts, electrical permits are pulled by a licensed electrician, who is responsible for the work passing inspection.',
+      },
+    ],
+  },
+  {
+    slug: 'safety-upgrades',
+    name: 'Smoke alarms and surge protection',
+    noun: 'a safety upgrade',
+    h1: 'Smoke alarms and surge protection in Scituate, MA',
+    title: 'Smoke & CO Alarms in Scituate, MA | Scituate Electrical',
+    description:
+      'Hardwired smoke and carbon monoxide alarms, whole-house surge protection, and GFCI and AFCI updates for Scituate homes, including before a home sale.',
+    short: 'Hardwired smoke and CO alarms, whole-house surge protection, and GFCI updates.',
+    image: smoke,
+    imageAlt: 'Round white smoke alarm mounted on a ceiling',
+    answer:
+      'Smoke and carbon monoxide alarms, surge protection, and GFCI and AFCI breakers are the cheapest electrical work that protects a house. We replace old or missing alarms with hardwired, interconnected ones, add a whole-house surge protector at the panel, and bring outlets near water up to current code.',
+    signs: {
+      heading: 'Is your house due for safety updates?',
+      items: [
+        'Smoke alarms more than ten years old, or ones that chirp no matter what battery you use.',
+        'Battery-only alarms that don’t set each other off.',
+        'No carbon monoxide alarm, but a gas or oil boiler, a fireplace, or an attached garage.',
+        'You’re selling the house and need the fire department’s smoke and CO inspection.',
+        'Electronics or appliance boards that keep failing after storms.',
+        'No GFCI outlets in the kitchen, bathrooms, basement, garage, or outside.',
+      ],
+    },
+    includes: [
+      'Hardwired, interconnected smoke and CO alarms with battery backup.',
+      'Alarm placement that meets the rules for a home sale inspection.',
+      'A surge protective device installed at the main panel.',
+      'GFCI and AFCI protection where the code calls for it.',
+      'The permit where one is required.',
+    ],
+    local: {
+      heading: 'Selling a house in Scituate',
+      body: [
+        'Massachusetts requires a smoke and carbon monoxide inspection by the local fire department before a home changes hands. The rules depend on when the house was built or last renovated, and older alarms often don’t pass. We install what the house needs so the Scituate Fire Department can sign off before the closing.',
+        'Lightning and grid switching after nor’easters send surges into houses here. A surge protector at the panel protects the furnace board, the appliances, and the [generator](/generators/) transfer equipment, not just the TV.',
+      ],
+    },
+    cost: ['How many alarms the house needs, and whether there is wiring to the old ones.', 'Attic and basement access for running new interconnect wire.', 'Whether the panel has room for a surge protector, or needs [replacing](/panel-upgrades/) anyway.'],
+    faqs: [
+      {
+        q: 'Do I need carbon monoxide alarms?',
+        a: 'In Massachusetts, yes, if the house has anything that burns fuel, such as a gas or oil boiler, a gas stove, a fireplace, or an attached garage. The state requires CO alarms on every level of those homes.',
+      },
+      {
+        q: 'Is surge protection required?',
+        a: 'The current electrical code requires a whole-house surge protector when a home’s service is replaced or upgraded. For other houses it’s optional, and inexpensive to add while we’re at the panel.',
       },
     ],
   },
