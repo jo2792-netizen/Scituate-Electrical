@@ -4,7 +4,7 @@ export const site = {
   url: 'https://scituate-electrical.vercel.app',
   title: 'Electrician in Scituate, MA | Scituate Electrical',
   description:
-    'Electrician based in Scituate, MA. Panel upgrades, standby generators, EV chargers, old-house rewiring, lighting, and repairs across the South Shore.',
+    'Residential electrician in Scituate, MA: panel upgrades, generators, EV chargers, heat pumps, rewiring, remodels, smoke alarms, and repairs on the South Shore.',
   town: 'Scituate',
   state: 'MA',
   zip: '02066',
